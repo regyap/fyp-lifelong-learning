@@ -90,6 +90,7 @@ export default function TopBar() {
                             <ul className="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray md:flex-row md:space-x-8 md:mt-0 md:border-0 md:bg-gray dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
 
 
+                                <li><Link to="/interview-studio" className="block py-2 pl-3 pr-4 text-white rounded">INTERVIEW STUDIO</Link></li>
                                 <li>
                                     <Link to="/dashboard" className="block py-2 pl-3 pr-4 text-white bg-blue-700 rounded md:bg-transparent md:text-blue-700 md:p-20 md:dark:text-blue-500 " aria-current="page">DASHBOARD</Link>
                                 </li>
