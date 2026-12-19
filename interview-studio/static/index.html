@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIJA · Interview Studio</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="/">AIJA<span>.</span></a><div class="brand-divider"></div><span class="product">Interview Studio</span><span class="top-right"><i></i> Local practice workspace</span></header>
+<main>
+ <section class="heading"><div><p class="eyebrow">INTERVIEW LAB</p><h1>Practice. Question. Clarify.</h1><p class="subtitle">A two-way interview simulator with separate conversation, evidence and coaching agents.</p></div><button id="reset" class="secondary">New session</button></section>
+ <div class="session">
+  <div class="field"><label for="mode">Practice mode</label><select id="mode"><option value="candidate">I am the candidate</option><option value="interviewer">I am the interviewer</option></select></div>
+  <div class="field"><label for="role">Role</label><input id="role" maxlength="200" value="Platform engineer" placeholder="Job title"></div>
+  <div class="field"><label for="engine">Conversation engine</label><select id="engine"><option value="demo">Local demo · no API key</option><option id="astraOption" value="astra" disabled>GPT Astra · checking…</option></select></div>
+ </div>
+ <label class="consent" id="consentWrap" hidden><input type="checkbox" id="consent"> I consent to sending interview text and source excerpts to the configured model provider. No webcam frames go to GPT.</label>
+ <div class="workspace">
+  <div class="left">
+   <section class="panel camera-panel"><div class="panel-head"><h2>Camera practice</h2><span class="pill muted" id="cameraStatus">Camera off</span></div>
+    <div class="video-stage" id="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas>
+     <div class="camera-empty" id="cameraEmpty"><div class="camera-symbol">◎</div><h3>You're in control.</h3><p>Enable your webcam to preview your framing. Pose measurements are optional and never evaluated for hiring.</p></div>
+    </div>
+    <div class="camera-actions"><button id="cameraBtn">Enable camera</button><button id="poseBtn" class="secondary" disabled>Start YOLO pose</button></div>
+    <div class="pose-result"><div><small>Visible keypoints</small><strong id="keypoints">—</strong></div><div><small>Shoulder line angle</small><strong id="angle">—</strong></div></div><p id="poseText" class="small">Camera-frame geometry only. No face reading or assessment of the person.</p>
+   </section>
+   <section class="panel"><div class="panel-head"><h2>Reference evidence</h2><span class="pill">Optional</span></div><p class="small">Paste your own resume excerpt, project documentation or fictional candidate profile. Use material you have permission to share.</p><textarea id="evidence" rows="5" maxlength="10000" placeholder="Example: The project used PostgreSQL, implemented automated tests, and deployed the API to a staging environment."></textarea><p class="small">A source match is not independent proof.</p></section>
+   <section class="panel"><div class="panel-head"><h2>Caption comparison</h2><span class="pill muted">Experimental</span></div><p class="small">Paste a separately obtained visual-speech caption and compare it to the speech transcript or typed answer. Automated lip-reading model is not installed. Differences may be transcription errors.</p><label for="visualCaption">Visual caption (optional)</label><textarea id="visualCaption" rows="3" placeholder="Paste an independently generated caption"></textarea><button id="compare" class="secondary">Compare captions</button><p class="small" id="captionResult" aria-live="polite"></p></section>
+  </div>
+  <div class="right">
+   <section class="panel conversation"><div class="panel-head"><div><h2>Interview room</h2><p class="small" id="roleLabel">AI interviewer ↔ you</p></div><span class="pill" id="engineLabel">Local demo</span></div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <form id="composer"><label for="message">Your response</label><textarea id="message" rows="4" maxlength="3000" placeholder="Type an answer or use the microphone…"></textarea><div class="composer-actions"><button id="mic" type="button" class="secondary">Use microphone</button><label class="speak"><input id="readAloud" type="checkbox"> Read AI aloud</label><button type="submit" id="send">Send <span>↗</span></button></div><p id="speechNotice" class="small">Microphone uses your browser's speech-recognition service if available. Edit the transcript before submitting.</p></form>
+    <p id="error" class="error" role="alert"></p>
+   </section>
+   <section class="panel"><div class="panel-head"><h2>Agent insights</h2><span class="pill">Source comparison</span></div>
+    <div class="agent"><div class="agent-icon">E</div><div><h3>Evidence agent</h3><p class="small">Compares exact excerpts to your supplied source. Asks for clarification rather than making truth judgments.</p><div id="review"><p class="empty">Send a response to review its claims.</p></div></div></div>
+    <div class="agent"><div class="agent-icon coaching">C</div><div><h3>Communication coach</h3><p id="coach" class="small">Practice giving clear, specific answers.</p></div></div>
+    <p class="disclaimer">Practice only. No biometric deception detection, emotion inference, automated employment recommendations, or session recordings.</p>
+   </section>
+  </div>
+ </div>
+ <footer>AIJA FYP · feature/interview-studio · Session text stays in page memory unless explicitly sent to Astra.</footer>
+</main>
+</body>
+</html>
