@@ -22,6 +22,7 @@ import Professional from "./pages/Profession.jsx";
 import { AuthProvider } from "../src/auth/AuthContext.jsx";
 import CreateApplication from "./pages/createApplication.jsx";
 import RecruiterApplicantView from "./pages/RecruiterApplicationView.jsx";
+import InterviewStudio from "./pages/InterviewStudio.jsx";
 
 function App() {
   // const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -55,6 +56,7 @@ function App() {
 
           <Route element={<RoleAccess roles={["Student", "Recruiter"]} />}>
             <Route path="/edit-profile" Component={Profile}></Route>
+            <Route path="/interview-studio" Component={InterviewStudio}></Route>
           </Route>
         </Routes>
 
